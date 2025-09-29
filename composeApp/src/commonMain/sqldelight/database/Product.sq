@@ -1,0 +1,23 @@
+CREATE TABLE Product (
+    id TEXT NOT NULL PRIMARY KEY,
+    name TEXT NOT NULL,
+    price REAL NOT NULL,
+    isTaxable INTEGER NOT NULL DEFAULT 0,
+    stock INTEGER NOT NULL DEFAULT 0
+);
+
+getAllProducts:
+SELECT * FROM Product;
+
+getProductById:
+SELECT * FROM Product WHERE id = ?;
+
+insertProduct:
+INSERT OR REPLACE INTO Product(id, name, price, isTaxable, stock)
+VALUES (?, ?, ?, ?, ?);
+
+updateStock:
+UPDATE Product SET stock = ? WHERE id = ?;
+
+deleteAllProducts:
+DELETE FROM Product;

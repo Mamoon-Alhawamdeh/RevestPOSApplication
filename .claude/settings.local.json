@@ -1,0 +1,11 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(mv:*)",
+      "Bash(./gradlew:*)",
+      "Bash(adb shell am start:*)"
+    ],
+    "deny": [],
+    "ask": []
+  }
+}

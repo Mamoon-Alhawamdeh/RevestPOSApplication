@@ -1,0 +1,67 @@
+CREATE TABLE Order_ (
+    id TEXT NOT NULL PRIMARY KEY,
+    subtotal REAL NOT NULL,
+    tax REAL NOT NULL,
+    discount REAL NOT NULL,
+    total REAL NOT NULL,
+    status TEXT NOT NULL DEFAULT 'PENDING',
+    createdAt INTEGER NOT NULL,
+    syncedAt INTEGER
+);
+
+CREATE TABLE OrderItem (
+    id TEXT NOT NULL PRIMARY KEY,
+    orderId TEXT NOT NULL,
+    productId TEXT NOT NULL,
+    productName TEXT NOT NULL,
+    price REAL NOT NULL,
+    quantity INTEGER NOT NULL,
+    isTaxable INTEGER NOT NULL DEFAULT 0,
+    FOREIGN KEY (orderId) REFERENCES Order_(id)
+);
+
+-- Order queries
+getAllOrders:
+SELECT * FROM Order_ ORDER BY createdAt DESC;
+
+getPendingOrders:
+SELECT * FROM Order_ WHERE status = 'PENDING' ORDER BY createdAt ASC;
+
+getOrderById:
+SELECT * FROM Order_ WHERE id = ?;
+
+insertOrder:
+INSERT INTO Order_(id, subtotal, tax, discount, total, status, createdAt, syncedAt)
+VALUES (?, ?, ?, ?, ?, ?, ?, ?);
+
+updateOrderStatus:
+UPDATE Order_ SET status = ?, syncedAt = ? WHERE id = ?;
+
+-- OrderItem queries
+getOrderItems:
+SELECT * FROM OrderItem WHERE orderId = ?;
+
+insertOrderItem:
+INSERT INTO OrderItem(id, orderId, productId, productName, price, quantity, isTaxable)
+VALUES (?, ?, ?, ?, ?, ?, ?);
+
+-- Combined queries
+getOrderWithItems:
+SELECT
+    o.id AS orderId,
+    o.subtotal,
+    o.tax,
+    o.discount,
+    o.total,
+    o.status,
+    o.createdAt,
+    o.syncedAt,
+    oi.id AS itemId,
+    oi.productId,
+    oi.productName,
+    oi.price,
+    oi.quantity,
+    oi.isTaxable
+FROM Order_ o
+LEFT JOIN OrderItem oi ON o.id = oi.orderId
+WHERE o.id = ?;

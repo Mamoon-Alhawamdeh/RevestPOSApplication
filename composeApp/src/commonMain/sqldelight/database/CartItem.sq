@@ -1,0 +1,26 @@
+CREATE TABLE CartItem (
+    id TEXT NOT NULL PRIMARY KEY,
+    productId TEXT NOT NULL,
+    quantity INTEGER NOT NULL DEFAULT 1,
+    addedAt INTEGER NOT NULL,
+    FOREIGN KEY (productId) REFERENCES Product(id)
+);
+
+getAllCartItems:
+SELECT * FROM CartItem;
+
+getCartItemByProductId:
+SELECT * FROM CartItem WHERE productId = ?;
+
+insertCartItem:
+INSERT OR REPLACE INTO CartItem(id, productId, quantity, addedAt)
+VALUES (?, ?, ?, ?);
+
+updateCartItemQuantity:
+UPDATE CartItem SET quantity = ? WHERE productId = ?;
+
+deleteCartItem:
+DELETE FROM CartItem WHERE productId = ?;
+
+clearCart:
+DELETE FROM CartItem;

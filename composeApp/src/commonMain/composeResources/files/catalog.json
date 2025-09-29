@@ -1,0 +1,74 @@
+{
+  "products": [
+    {
+      "id": "prod_001",
+      "name": "Coffee - Medium Roast",
+      "price": 12.99,
+      "isTaxable": true,
+      "stock": 50
+    },
+    {
+      "id": "prod_002",
+      "name": "Croissant - Plain",
+      "price": 3.50,
+      "isTaxable": true,
+      "stock": 25
+    },
+    {
+      "id": "prod_003",
+      "name": "Newspaper - Daily",
+      "price": 2.00,
+      "isTaxable": false,
+      "stock": 100
+    },
+    {
+      "id": "prod_004",
+      "name": "Sandwich - Club",
+      "price": 8.95,
+      "isTaxable": true,
+      "stock": 15
+    },
+    {
+      "id": "prod_005",
+      "name": "Water Bottle - 500ml",
+      "price": 1.50,
+      "isTaxable": false,
+      "stock": 75
+    },
+    {
+      "id": "prod_006",
+      "name": "Muffin - Blueberry",
+      "price": 4.25,
+      "isTaxable": true,
+      "stock": 20
+    },
+    {
+      "id": "prod_007",
+      "name": "Energy Drink - 250ml",
+      "price": 3.75,
+      "isTaxable": true,
+      "stock": 30
+    },
+    {
+      "id": "prod_008",
+      "name": "Chocolate Bar - Dark",
+      "price": 2.99,
+      "isTaxable": true,
+      "stock": 40
+    },
+    {
+      "id": "prod_009",
+      "name": "Magazine - Tech Weekly",
+      "price": 5.99,
+      "isTaxable": false,
+      "stock": 12
+    },
+    {
+      "id": "prod_010",
+      "name": "Yogurt - Greek Vanilla",
+      "price": 3.99,
+      "isTaxable": true,
+      "stock": 18
+    }
+  ]
+}
